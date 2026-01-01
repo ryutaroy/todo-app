@@ -1,0 +1,288 @@
+/* ===========================================
+   CSS Custom Properties (Design Tokens)
+   Modern design system for the Todo App
+   ========================================== */
+
+:root {
+    /* ===== COLOR PALETTE ===== */
+
+    /* Primary Colors */
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #3b82f6;  /* Main primary */
+    --color-primary-600: #2563eb;
+    --color-primary-700: #1d4ed8;
+    --color-primary-800: #1e40af;
+    --color-primary-900: #1e3a8a;
+
+    /* Success Colors */
+    --color-success-50: #f0fdf4;
+    --color-success-100: #dcfce7;
+    --color-success-200: #bbf7d0;
+    --color-success-300: #86efac;
+    --color-success-400: #4ade80;
+    --color-success-500: #22c55e;  /* Main success */
+    --color-success-600: #16a34a;
+    --color-success-700: #15803d;
+    --color-success-800: #166534;
+    --color-success-900: #14532d;
+
+    /* Warning Colors */
+    --color-warning-50: #fffbeb;
+    --color-warning-100: #fef3c7;
+    --color-warning-200: #fde68a;
+    --color-warning-300: #fcd34d;
+    --color-warning-400: #fbbf24;
+    --color-warning-500: #f59e0b;  /* Main warning */
+    --color-warning-600: #d97706;
+    --color-warning-700: #b45309;
+    --color-warning-800: #92400e;
+    --color-warning-900: #78350f;
+
+    /* Danger Colors */
+    --color-danger-50: #fef2f2;
+    --color-danger-100: #fee2e2;
+    --color-danger-200: #fecaca;
+    --color-danger-300: #fca5a5;
+    --color-danger-400: #f87171;
+    --color-danger-500: #ef4444;  /* Main danger */
+    --color-danger-600: #dc2626;
+    --color-danger-700: #b91c1c;
+    --color-danger-800: #991b1b;
+    --color-danger-900: #7f1d1d;
+
+    /* Neutral Colors */
+    --color-white: #ffffff;
+    --color-neutral-50: #f9fafb;
+    --color-neutral-100: #f3f4f6;
+    --color-neutral-200: #e5e7eb;
+    --color-neutral-300: #d1d5db;
+    --color-neutral-400: #9ca3af;
+    --color-neutral-500: #6b7280;
+    --color-neutral-600: #4b5563;
+    --color-neutral-700: #374151;
+    --color-neutral-800: #1f2937;
+    --color-neutral-900: #111827;
+    --color-black: #000000;
+
+    /* ===== SEMANTIC COLOR ASSIGNMENTS ===== */
+
+    /* Background Colors */
+    --bg-primary: var(--color-white);
+    --bg-secondary: var(--color-white);
+    --bg-tertiary: var(--color-neutral-50);
+    --bg-accent: var(--color-primary-50);
+    --bg-overlay: rgba(0, 0, 0, 0.5);
+
+    /* Text Colors */
+    --text-primary: var(--color-neutral-900);
+    --text-secondary: var(--color-neutral-800);
+    --text-tertiary: var(--color-neutral-600);
+    --text-inverse: var(--color-white);
+    --text-muted: var(--color-neutral-500);
+
+    /* Border Colors */
+    --border-primary: var(--color-neutral-200);
+    --border-secondary: var(--color-neutral-300);
+    --border-focus: var(--color-primary-500);
+    --border-error: var(--color-danger-500);
+    --border-success: var(--color-success-500);
+
+    /* ===== TYPOGRAPHY ===== */
+
+    /* Font Families */
+    --font-primary: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'BIZ UDPGothic', 'Meiryo', sans-serif;
+    --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+
+    /* Font Sizes */
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.875rem;     /* 14px */
+    --text-base: 1rem;       /* 16px */
+    --text-lg: 1.125rem;     /* 18px */
+    --text-xl: 1.25rem;      /* 20px */
+    --text-2xl: 1.5rem;      /* 24px */
+    --text-3xl: 1.875rem;    /* 30px */
+    --text-4xl: 2.25rem;     /* 36px */
+
+    /* Font Weights */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Line Heights */
+    --line-height-tight: 1.25;
+    --line-height-snug: 1.375;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.625;
+    --line-height-loose: 2;
+
+    /* ===== SPACING SCALE ===== */
+
+    --space-px: 1px;
+    --space-0-5: 0.125rem;   /* 2px */
+    --space-1: 0.25rem;      /* 4px */
+    --space-1-5: 0.375rem;   /* 6px */
+    --space-2: 0.5rem;       /* 8px */
+    --space-2-5: 0.625rem;   /* 10px */
+    --space-3: 0.75rem;      /* 12px */
+    --space-3-5: 0.875rem;   /* 14px */
+    --space-4: 1rem;         /* 16px */
+    --space-5: 1.25rem;      /* 20px */
+    --space-6: 1.5rem;       /* 24px */
+    --space-7: 1.75rem;      /* 28px */
+    --space-8: 2rem;         /* 32px */
+    --space-9: 2.25rem;      /* 36px */
+    --space-10: 2.5rem;      /* 40px */
+    --space-12: 3rem;        /* 48px */
+    --space-14: 3.5rem;      /* 56px */
+    --space-16: 4rem;        /* 64px */
+    --space-20: 5rem;        /* 80px */
+    --space-24: 6rem;        /* 96px */
+    --space-32: 8rem;        /* 128px */
+
+    /* ===== SHADOWS ===== */
+
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-base: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+    /* ===== BORDER RADIUS ===== */
+
+    --radius-none: 0;
+    --radius-sm: 0.125rem;   /* 2px */
+    --radius-base: 0.25rem;  /* 4px */
+    --radius-md: 0.375rem;   /* 6px */
+    --radius-lg: 0.5rem;     /* 8px */
+    --radius-xl: 0.75rem;    /* 12px */
+    --radius-2xl: 1rem;      /* 16px */
+    --radius-3xl: 1.5rem;    /* 24px */
+    --radius-full: 9999px;
+
+    /* ===== Z-INDEX SCALE ===== */
+
+    --z-0: 0;
+    --z-10: 10;
+    --z-20: 20;
+    --z-30: 30;
+    --z-40: 40;
+    --z-50: 50;
+    --z-auto: auto;
+
+    /* ===== TRANSITIONS ===== */
+
+    --transition-none: none;
+    --transition-all: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-default: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-colors: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-opacity: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-shadow: box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-transform: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ===== COMPONENT SPECIFIC VARIABLES ===== */
+
+    /* Header */
+    --header-height: 4rem;
+    --header-bg: var(--bg-primary);
+    --header-border: var(--border-primary);
+
+    /* Sidebar */
+    --sidebar-width: 280px;
+    --sidebar-bg: var(--bg-secondary);
+    --sidebar-border: var(--border-primary);
+
+    /* Cards & Panels */
+    --card-bg: var(--bg-primary);
+    --card-border: var(--border-primary);
+    --card-radius: var(--radius-lg);
+    --card-shadow: var(--shadow-sm);
+
+    /* Forms */
+    --input-bg: var(--bg-primary);
+    --input-border: var(--border-primary);
+    --input-border-focus: var(--border-focus);
+    --input-radius: var(--radius-md);
+    --input-shadow-focus: 0 0 0 3px rgba(59, 130, 246, 0.1);
+
+    /* Buttons */
+    --btn-radius: var(--radius-md);
+    --btn-shadow: var(--shadow-sm);
+    --btn-transition: var(--transition-colors);
+
+    /* Todo Items */
+    --todo-bg: var(--bg-primary);
+    --todo-bg-hover: var(--bg-secondary);
+    --todo-border: var(--border-primary);
+    --todo-radius: var(--radius-lg);
+    --todo-shadow: var(--shadow-xs);
+
+    /* Animations */
+    --animation-duration-fast: 150ms;
+    --animation-duration-normal: 250ms;
+    --animation-duration-slow: 300ms;
+    --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ===== BREAKPOINTS ===== */
+
+    --screen-sm: 640px;
+    --screen-md: 768px;
+    --screen-lg: 1024px;
+    --screen-xl: 1280px;
+    --screen-2xl: 1536px;
+}
+
+/* Dark mode support (optional for future implementation) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: var(--color-neutral-900);
+        --bg-secondary: var(--color-neutral-800);
+        --bg-tertiary: var(--color-neutral-700);
+        --bg-accent: var(--color-primary-900);
+
+        --text-primary: var(--color-neutral-50);
+        --text-secondary: var(--color-neutral-200);
+        --text-tertiary: var(--color-neutral-400);
+        --text-muted: var(--color-neutral-500);
+
+        --border-primary: var(--color-neutral-700);
+        --border-secondary: var(--color-neutral-600);
+
+        --card-bg: var(--color-neutral-800);
+        --todo-bg: var(--color-neutral-800);
+        --todo-bg-hover: var(--color-neutral-700);
+        --input-bg: var(--color-neutral-800);
+        --sidebar-bg: var(--color-neutral-850);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-primary: var(--color-neutral-900);
+        --border-secondary: var(--color-neutral-800);
+        --text-tertiary: var(--color-neutral-700);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition-all: none;
+        --transition-default: none;
+        --transition-colors: none;
+        --transition-opacity: none;
+        --transition-shadow: none;
+        --transition-transform: none;
+        --animation-duration-fast: 0ms;
+        --animation-duration-normal: 0ms;
+        --animation-duration-slow: 0ms;
+    }
+}

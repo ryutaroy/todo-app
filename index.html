@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="シンプルで使いやすいTodoアプリケーション">
+    <title>Todo App</title>
+
+    <!-- CSS imports -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="title-icon">✓</span>
+                    My Todo List
+                </h1>
+
+                <!-- Filter Navigation -->
+                <nav class="filter-nav" role="navigation" aria-label="Todo filters">
+                    <button class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">
+                        すべて
+                        <span class="filter-count" id="count-all">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="active" aria-pressed="false">
+                        未完了
+                        <span class="filter-count" id="count-active">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="completed" aria-pressed="false">
+                        完了済み
+                        <span class="filter-count" id="count-completed">0</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Todo Input Section -->
+            <section class="todo-input-section">
+                <h2 class="visually-hidden">新しいタスクを追加</h2>
+                <form class="todo-form" id="todoForm" aria-label="新しいタスクを追加">
+                    <div class="form-group">
+                        <label for="todoTitle" class="visually-hidden">タスクのタイトル</label>
+                        <input
+                            type="text"
+                            id="todoTitle"
+                            class="todo-input"
+                            placeholder="新しいタスクを入力..."
+                            required
+                            aria-describedby="titleError"
+                            maxlength="100"
+                        >
+                        <div class="error-message" id="titleError" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="todoDescription" class="form-label">説明（オプション）</label>
+                        <textarea
+                            id="todoDescription"
+                            class="todo-textarea"
+                            placeholder="詳細な説明..."
+                            maxlength="500"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="todoCategory" class="form-label">カテゴリ</label>
+                            <select id="todoCategory" class="todo-select">
+                                <option value="">カテゴリなし</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="todoDueDate" class="form-label">期限</label>
+                            <input type="date" id="todoDueDate" class="todo-date">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary">
+                        <span class="btn-icon">+</span>
+                        タスクを追加
+                    </button>
+                </form>
+            </section>
+
+            <!-- Main Content Area -->
+            <div class="content-area">
+                <!-- Todo List Section -->
+                <section class="todo-list-section">
+                    <h2 class="section-title">タスク一覧</h2>
+
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <label for="searchInput" class="visually-hidden">タスクを検索</label>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            class="search-input"
+                            placeholder="タスクを検索..."
+                            aria-describedby="searchHelp"
+                        >
+                        <div id="searchHelp" class="search-help">
+                            タイトルまたは説明でタスクを検索できます
+                        </div>
+                    </div>
+
+                    <!-- Sort Options -->
+                    <div class="sort-container">
+                        <label for="sortSelect" class="form-label">並び順:</label>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="createdAt">作成日順</option>
+                            <option value="dueDate">期限順</option>
+                            <option value="title">タイトル順</option>
+                            <option value="category">カテゴリ順</option>
+                        </select>
+                    </div>
+
+                    <!-- Todo List -->
+                    <div class="todo-list-container">
+                        <ul class="todo-list" id="todoList" role="list" aria-label="タスク一覧">
+                            <!-- Todo items will be dynamically inserted here -->
+                        </ul>
+
+                        <!-- Empty State -->
+                        <div class="empty-state" id="emptyState" hidden>
+                            <div class="empty-state-icon">📝</div>
+                            <h3 class="empty-state-title">タスクがありません</h3>
+                            <p class="empty-state-text">上のフォームから新しいタスクを追加してみましょう</p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div class="loading-state" id="loadingState" hidden>
+                            <div class="loading-spinner"></div>
+                            <p>読み込み中...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories Sidebar -->
+                <aside class="categories-sidebar">
+                    <h2 class="sidebar-title">カテゴリ管理</h2>
+
+                    <!-- Add Category Form -->
+                    <form class="category-form" id="categoryForm">
+                        <div class="form-group">
+                            <label for="categoryName" class="form-label">カテゴリ名</label>
+                            <input
+                                type="text"
+                                id="categoryName"
+                                class="category-input"
+                                placeholder="新しいカテゴリ"
+                                maxlength="30"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="categoryColor" class="form-label">色</label>
+                            <input type="color" id="categoryColor" class="category-color" value="#007bff">
+                        </div>
+
+                        <button type="submit" class="btn btn--secondary">
+                            カテゴリを追加
+                        </button>
+                    </form>
+
+                    <!-- Categories List -->
+                    <div class="categories-list" id="categoriesList">
+                        <!-- Category items will be dynamically inserted here -->
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <!-- Statistics -->
+                <div class="stats-container">
+                    <span class="stat-item">
+                        総タスク数: <span id="totalCount">0</span>
+                    </span>
+                    <span class="stat-item">
+                        完了率: <span id="completionRate">0%</span>
+                    </span>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions">
+                    <button class="btn btn--outline" id="markAllComplete">
+                        すべて完了にする
+                    </button>
+                    <button class="btn btn--danger" id="deleteCompleted">
+                        完了済みを削除
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal for Todo Editing -->
+    <div class="modal" id="editModal" hidden role="dialog" aria-labelledby="editModalTitle" aria-modal="true">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="editModalTitle">タスクを編集</h3>
+                <button class="modal-close" id="closeEditModal" aria-label="モーダルを閉じる">×</button>
+            </div>
+
+            <form class="modal-form" id="editForm">
+                <div class="form-group">
+                    <label for="editTitle" class="form-label">タイトル</label>
+                    <input type="text" id="editTitle" class="todo-input" required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="editDescription" class="form-label">説明</label>
+                    <textarea id="editDescription" class="todo-textarea" maxlength="500" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editCategory" class="form-label">カテゴリ</label>
+                        <select id="editCategory" class="todo-select">
+                            <option value="">カテゴリなし</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDueDate" class="form-label">期限</label>
+                        <input type="date" id="editDueDate" class="todo-date">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--outline" id="cancelEdit">
+                        キャンセル
+                    </button>
+                    <button type="submit" class="btn btn--primary">
+                        保存
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript modules -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

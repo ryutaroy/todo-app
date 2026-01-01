@@ -1,0 +1,583 @@
+/* ===========================================
+   Responsive Design & Mobile Optimization
+   Mobile-first responsive design for the Todo App
+   ========================================== */
+
+/* ===== MOBILE FIRST BASE STYLES ===== */
+
+/* Small screens (default) - up to 639px */
+@media (max-width: 639px) {
+    /* App Container */
+    .app-container {
+        box-shadow: none;
+    }
+
+    /* Header */
+    .header-content {
+        flex-direction: column;
+        gap: var(--space-4);
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .app-title {
+        font-size: var(--text-xl);
+    }
+
+    .filter-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .filter-btn {
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-xs);
+    }
+
+    /* Main Content */
+    .app-main {
+        padding: var(--space-4);
+    }
+
+    .content-area {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    /* Todo Input Section */
+    .todo-input-section {
+        padding: var(--space-4);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+    }
+
+    /* Categories Sidebar - Mobile */
+    .categories-sidebar {
+        position: static;
+        order: -1; /* Show above todo list on mobile */
+        padding: var(--space-4);
+        margin-bottom: var(--space-4);
+    }
+
+    .category-form {
+        padding-bottom: var(--space-4);
+        margin-bottom: var(--space-4);
+    }
+
+    /* Todo List */
+    .todo-item {
+        padding: var(--space-3);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+
+    .todo-checkbox {
+        align-self: flex-start;
+        margin-top: var(--space-1);
+    }
+
+    .todo-content {
+        width: 100%;
+    }
+
+    .todo-meta {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .todo-actions {
+        align-self: flex-end;
+        opacity: 1; /* Always show on mobile */
+        margin-top: var(--space-2);
+    }
+
+    /* Search and Sort */
+    .search-container {
+        margin-bottom: var(--space-3);
+    }
+
+    .sort-container {
+        margin-bottom: var(--space-3);
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-2);
+    }
+
+    .sort-select {
+        max-width: none;
+    }
+
+    /* Modal */
+    .modal {
+        padding: var(--space-2);
+    }
+
+    .modal-content {
+        max-width: 100%;
+        max-height: 95vh;
+    }
+
+    .modal-form {
+        padding: var(--space-4);
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .modal-actions .btn {
+        width: 100%;
+    }
+
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        gap: var(--space-4);
+        text-align: center;
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .stats-container {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .bulk-actions {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .bulk-actions .btn {
+        width: 100%;
+    }
+
+    /* Typography adjustments */
+    .section-title {
+        font-size: var(--text-lg);
+    }
+
+    .sidebar-title {
+        font-size: var(--text-base);
+    }
+
+    /* Input adjustments */
+    .todo-input,
+    .todo-textarea,
+    .todo-select,
+    .todo-date,
+    .category-input,
+    .search-input {
+        font-size: var(--text-base); /* Prevent zoom on iOS */
+    }
+}
+
+/* ===== MEDIUM SCREENS ===== */
+
+/* Small tablets - 640px to 767px */
+@media (min-width: 640px) and (max-width: 767px) {
+    .app-main {
+        padding: var(--space-5);
+    }
+
+    .content-area {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .header-content {
+        flex-direction: row;
+        padding: var(--space-4) var(--space-6);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .todo-item {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: var(--space-4);
+    }
+
+    .todo-actions {
+        opacity: 0; /* Hide until hover on tablet+ */
+    }
+
+    .todo-item:hover .todo-actions {
+        opacity: 1;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .bulk-actions {
+        flex-direction: row;
+    }
+}
+
+/* ===== LARGE SCREENS ===== */
+
+/* Tablets and small desktops - 768px to 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .content-area {
+        grid-template-columns: 1fr 280px;
+        gap: var(--space-6);
+    }
+
+    .categories-sidebar {
+        order: 0; /* Back to normal order */
+    }
+
+    .todo-item {
+        padding: var(--space-4);
+    }
+
+    .modal-content {
+        max-width: 600px;
+    }
+}
+
+/* ===== DESKTOP SCREENS ===== */
+
+/* Desktop and large screens - 1024px and up */
+@media (min-width: 1024px) {
+    .content-area {
+        grid-template-columns: 1fr 320px;
+        gap: var(--space-8);
+    }
+
+    .todo-input-section,
+    .categories-sidebar {
+        padding: var(--space-6);
+    }
+
+    .todo-item {
+        padding: var(--space-4);
+    }
+
+    /* Enhanced hover effects on desktop */
+    .todo-item:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+}
+
+/* ===== EXTRA LARGE SCREENS ===== */
+
+/* Large desktop screens - 1280px and up */
+@media (min-width: 1280px) {
+    .app-container {
+        max-width: 1400px;
+    }
+
+    .header-content,
+    .app-main {
+        max-width: 1200px;
+    }
+
+    .content-area {
+        gap: var(--space-10);
+    }
+
+    .categories-sidebar {
+        width: 350px;
+    }
+}
+
+/* ===== LANDSCAPE ORIENTATION SPECIFIC ===== */
+
+/* Landscape mobile phones */
+@media (max-height: 500px) and (orientation: landscape) {
+    .header-content {
+        padding: var(--space-2) var(--space-4);
+    }
+
+    .app-title {
+        font-size: var(--text-lg);
+    }
+
+    .filter-nav {
+        gap: var(--space-1);
+    }
+
+    .filter-btn {
+        padding: var(--space-1) var(--space-2);
+        font-size: var(--text-xs);
+    }
+
+    .app-main {
+        padding: var(--space-3);
+    }
+
+    .todo-input-section {
+        padding: var(--space-3);
+    }
+
+    .categories-sidebar {
+        padding: var(--space-3);
+    }
+
+    .modal-content {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+
+/* Touch-friendly interactive elements */
+@media (pointer: coarse) {
+    .btn,
+    .todo-checkbox,
+    .todo-action-btn,
+    .category-action-btn,
+    .filter-btn {
+        min-height: 44px; /* iOS minimum touch target */
+        min-width: 44px;
+    }
+
+    .todo-action-btn,
+    .category-action-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .modal-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    /* Larger tap targets for form elements */
+    .todo-input,
+    .todo-textarea,
+    .todo-select,
+    .todo-date,
+    .category-input,
+    .search-input {
+        min-height: 44px;
+        padding: var(--space-3) var(--space-4);
+    }
+
+    /* Always show todo actions on touch devices */
+    .todo-actions {
+        opacity: 1;
+    }
+
+    /* Remove hover effects on touch devices */
+    .todo-item:hover {
+        transform: none;
+        box-shadow: var(--todo-shadow);
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+
+@media print {
+    /* Hide non-essential elements */
+    .filter-nav,
+    .search-container,
+    .sort-container,
+    .todo-actions,
+    .category-actions,
+    .bulk-actions,
+    .categories-sidebar,
+    .modal {
+        display: none !important;
+    }
+
+    /* Ensure good print layout */
+    .app-container {
+        box-shadow: none;
+        background: white;
+    }
+
+    .content-area {
+        grid-template-columns: 1fr;
+    }
+
+    .todo-item {
+        break-inside: avoid;
+        border: 1px solid #000;
+        margin-bottom: var(--space-2);
+    }
+
+    .todo-title {
+        font-weight: bold;
+    }
+
+    .todo-description {
+        color: #333;
+    }
+
+    /* Show only essential info */
+    .todo-meta {
+        font-size: var(--text-sm);
+    }
+
+    /* Print-friendly colors */
+    body {
+        color: #000;
+        background: #fff;
+    }
+}
+
+/* ===== HIGH DPI / RETINA DISPLAYS ===== */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Sharper borders and shadows for high DPI displays */
+    .todo-item,
+    .btn,
+    .modal-content {
+        border-width: 0.5px;
+    }
+
+    .todo-checkbox {
+        border-width: 1px;
+    }
+}
+
+/* ===== MOTION PREFERENCES ===== */
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .todo-item,
+    .btn,
+    .modal-content {
+        transition: none;
+    }
+
+    .todo-item:hover,
+    .btn:hover {
+        transform: none;
+    }
+
+    .modal-content {
+        animation: none;
+    }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+
+@media (prefers-color-scheme: dark) {
+    /* Dark mode responsive adjustments */
+    .modal-overlay {
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    /* Better contrast for mobile dark mode */
+    @media (max-width: 639px) {
+        .app-header {
+            border-bottom-color: var(--color-neutral-600);
+        }
+
+        .todo-item {
+            border-bottom-color: var(--color-neutral-600);
+        }
+    }
+}
+
+/* ===== CONTAINER QUERIES (FUTURE ENHANCEMENT) ===== */
+
+/* Note: Container queries are not widely supported yet but included for future use */
+@supports (container-type: inline-size) {
+    .todo-list-container {
+        container-type: inline-size;
+    }
+
+    @container (max-width: 400px) {
+        .todo-item {
+            flex-direction: column;
+        }
+
+        .todo-actions {
+            align-self: stretch;
+            justify-content: center;
+        }
+    }
+}
+
+/* ===== UTILITY CLASSES FOR RESPONSIVE ===== */
+
+/* Show/hide based on screen size */
+.mobile-only {
+    display: block;
+}
+
+.tablet-up {
+    display: none;
+}
+
+.desktop-only {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .mobile-only {
+        display: none;
+    }
+
+    .tablet-up {
+        display: block;
+    }
+}
+
+@media (min-width: 1024px) {
+    .desktop-only {
+        display: block;
+    }
+}
+
+/* Responsive text sizes */
+.responsive-text {
+    font-size: var(--text-sm);
+}
+
+@media (min-width: 768px) {
+    .responsive-text {
+        font-size: var(--text-base);
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-text {
+        font-size: var(--text-lg);
+    }
+}
+
+/* ===== SAFE AREA INSETS (iPhone X+) ===== */
+
+/* Handle notched devices */
+@supports (padding: max(0px)) {
+    .app-header,
+    .app-footer {
+        padding-left: max(var(--space-6), env(safe-area-inset-left));
+        padding-right: max(var(--space-6), env(safe-area-inset-right));
+    }
+
+    .app-header {
+        padding-top: max(var(--space-4), env(safe-area-inset-top));
+    }
+
+    .app-footer {
+        padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    }
+
+    @media (max-width: 639px) {
+        .app-main {
+            padding-left: max(var(--space-4), env(safe-area-inset-left));
+            padding-right: max(var(--space-4), env(safe-area-inset-right));
+            padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+        }
+    }
+}
